@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Waren Tabelle</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="app">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Star Citizen Handel</p>
+          <h1>Waren Tabelle</h1>
+        </div>
+        <div class="status">
+          <span id="statusDot" class="dot"></span>
+          <span id="statusText">Starte...</span>
+        </div>
+      </header>
+
+      <section class="controls" aria-label="Filter">
+        <label>
+          Suche
+          <input id="searchInput" type="search" placeholder="Ware, Terminal oder Code">
+        </label>
+        <label>
+          Modus
+          <select id="modeSelect">
+            <option value="all">Alle Waren</option>
+            <option value="buyable">Kaufbar mit Bestand</option>
+            <option value="sellable">Verkaufbar mit Nachfrage</option>
+            <option value="profitable">Mit Spread</option>
+          </select>
+        </label>
+        <label>
+          System
+          <select id="systemSelect">
+            <option value="all">Alle Systeme</option>
+            <option value="Stanton">Stanton</option>
+            <option value="Pyro">Pyro</option>
+            <option value="Nyx">Nyx</option>
+          </select>
+        </label>
+        <label>
+          Min. SCU
+          <input id="minStockInput" type="number" min="0" step="1" value="0">
+        </label>
+        <label>
+          Auto-Refresh
+          <select id="refreshSelect">
+            <option value="60">60 s</option>
+            <option value="300" selected>5 min</option>
+            <option value="900">15 min</option>
+            <option value="0">Aus</option>
+          </select>
+        </label>
+        <button id="refreshButton" type="button">Aktualisieren</button>
+      </section>
+
+      <section class="summary" aria-label="Zusammenfassung">
+        <div>
+          <span id="rowCount">0</span>
+          <small>Eintraege</small>
+        </div>
+        <div>
+          <span id="buyableCount">0</span>
+          <small>kaufbar</small>
+        </div>
+        <div>
+          <span id="sellableCount">0</span>
+          <small>verkaufbar</small>
+        </div>
+        <div>
+          <span id="updatedAt">-</span>
+          <small>geladen</small>
+        </div>
+      </section>
+
+      <section class="tableWrap">
+        <table>
+          <thead>
+            <tr>
+              <th data-sort="commodity">Ware</th>
+              <th data-sort="terminal">Terminal</th>
+              <th data-sort="system">System / Ort</th>
+              <th data-sort="buyPrice">Kaufpreis / SCU</th>
+              <th data-sort="sellPrice">Verkaufspreis / SCU</th>
+              <th data-sort="buyStockScu">Kaufbestand SCU</th>
+              <th data-sort="sellDemandScu">Nachfrage SCU</th>
+              <th data-sort="sellStockScu">Gemeldeter Bestand SCU</th>
+              <th data-sort="modifiedAt">Update</th>
+            </tr>
+          </thead>
+          <tbody id="priceRows"></tbody>
+        </table>
+        <p id="emptyState" class="empty" hidden>Keine passenden Waren gefunden.</p>
+      </section>
+
+      <footer>
+        Datenquelle: UEX API 2.0. UEX-Daten sind Community-Reports und werden gecacht, keine direkte Live-Auslese aus Star Citizen.
+      </footer>
+    </main>
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>
